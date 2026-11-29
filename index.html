@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e15">
+<title>ZIP EXCHANGE — Demo Forex & Gold Broker</title>
+<meta name="description" content="ZIP EXCHANGE is a simulated forex and gold trading terminal. Practice with virtual funds, risk controls and a demo-only execution engine.">
+<style>
+:root{--bg:#080d13;--side:#0b121b;--panel:#101a25;--panel2:#142130;--line:#213041;--soft:#314457;--text:#e9f0f7;--muted:#8293a5;--muted2:#a9b6c3;--green:#42d6a0;--red:#ff6878;--gold:#d6b16a;--blue:#75a9ff;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 25px}.brandmark{height:36px;width:36px;border-radius:11px;background:linear-gradient(140deg,#efd18c,#a87934);color:#17140d;font-weight:950;font-size:22px;display:grid;place-items:center;box-shadow:0 5px 20px #c99a4b25}.brandname{font-size:15px;font-weight:900;letter-spacing:1.9px}.brandname span{color:var(--gold)}.brandtag{font-size:8px;color:#73869a;letter-spacing:1.8px;margin-top:3px}.account-chip{border:1px solid var(--line);border-radius:9px;padding:11px;background:#101b27;display:flex;gap:9px;align-items:center}.account-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#19372f;color:var(--green);font-size:16px}.account-chip b{font-size:11px;display:block}.account-chip small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.account-chip .chev{margin-left:auto;color:var(--muted)}.navtitle{font-size:9px;letter-spacing:1.5px;color:#62768b;margin:25px 10px 9px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#91a2b4;text-align:left;padding:11px 12px;border-radius:7px;display:flex;gap:11px;align-items:center;font-size:12px}.nav button:hover{background:#142131;color:#fff}.nav button.active{background:#192b3c;color:#f4f7fb;box-shadow:inset 2px 0 var(--gold)}.nav .ico{width:17px;text-align:center;color:#91a5b8;font-size:15px}.nav button.active .ico{color:var(--gold)}.nav .nav-badge{margin-left:auto;color:#8e9fb1;font-size:9px}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 7px 0;color:#74869a;font-size:10px;line-height:1.6}.serverline{display:flex;align-items:center;gap:7px;color:var(--green);font-size:10px;margin-bottom:7px}.dot{height:7px;width:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #42d6a077;display:inline-block}
+main{min-width:0}.topbar{height:66px;background:#0b121b;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:20}.crumb{color:var(--muted);font-size:11px}.crumb strong{color:#e3ebf4;font-weight:650}.topright{display:flex;align-items:center;gap:17px}.demo-label{padding:7px 10px;border:1px solid #28644d;background:#10291f;color:var(--green);border-radius:6px;font:9px ui-monospace,monospace;letter-spacing:1px}.toptime{color:#77899b;font:10px ui-monospace,monospace}.user-avatar{height:30px;width:30px;display:grid;place-items:center;background:#26384b;border:1px solid #3a526a;border-radius:50%;color:#e4edf6;font-size:10px;font-weight:800}.mobile-menu{display:none;background:none;border:0;color:#d7e1eb;font-size:20px}
+.content{max-width:1660px;margin:auto;padding:25px 28px 34px}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}.eyebrow{font:9px ui-monospace,monospace;color:#7b8fa3;letter-spacing:1.6px;text-transform:uppercase}.page-head h1{font-size:25px;letter-spacing:-.7px;margin:7px 0 5px}.page-head p{color:var(--muted);margin:0;font-size:11px}.btn{border:1px solid var(--line);background:#172433;color:#dfe8f1;border-radius:7px;padding:9px 12px;font-size:11px;font-weight:650}.btn:hover{border-color:#536b82;background:#1d2d3e}.btn.gold{background:linear-gradient(135deg,#e4c47d,#bc914a);border-color:#d4ad63;color:#15130d}.btn.green{background:#14382c;border-color:#27634b;color:#7ce7b8}.btn.red{background:#3a2027;border-color:#743641;color:#ff9aa5}.btn.small{padding:6px 9px;font-size:10px}.notice{border:1px solid #594b2d;background:#211c12;color:#d8c18d;border-radius:8px;padding:11px 14px;display:flex;gap:9px;align-items:center;font-size:10px;margin-bottom:16px}.notice b{color:#f2dba4}.notice .notice-icon{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:15px}.stat,.panel{background:linear-gradient(155deg,#111c27,#0e1721);border:1px solid var(--line);border-radius:9px;box-shadow:0 5px 20px #0002}.stat{padding:15px 16px;min-width:0}.stat-label{color:#8294a7;font-size:9px;letter-spacing:1px;text-transform:uppercase}.stat-value{font-size:21px;font-weight:750;letter-spacing:-.5px;margin:10px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat-sub{font-size:9px;color:#718498}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.goldtxt{color:var(--gold)!important}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.8fr);gap:14px}.panel{padding:16px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-head h2{font-size:13px;margin:0 0 4px}.panel-head p{margin:0;color:var(--muted);font-size:10px}.pill{font:9px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;color:#a7b8c9;padding:5px 7px}.chart-meta{display:flex;align-items:center;gap:15px;margin-bottom:10px;flex-wrap:wrap}.symbol-title{font-size:17px;font-weight:800}.symbol-title small{font-size:10px;color:var(--muted);font-weight:450;margin-left:6px}.chart-price{font:13px ui-monospace,monospace;color:var(--green)}.timeframes{display:flex;gap:3px;margin-left:auto}.timeframes button{background:transparent;border:0;color:#8294a7;border-radius:4px;padding:5px 7px;font:9px ui-monospace,monospace}.timeframes button.active,.timeframes button:hover{background:#233347;color:#f0c976}.chart-wrap{height:280px;position:relative;background:linear-gradient(180deg,#0b141e,#0c151e);border:1px solid #1b2b3b;border-radius:7px;overflow:hidden}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-note{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:#687e93;font-size:9px}.quote-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.quote-box{border:1px solid var(--line);border-radius:6px;padding:8px 9px;background:#0c151f}.quote-box span{display:block;color:#7d90a4;font-size:8px;text-transform:uppercase;letter-spacing:.8px}.quote-box b{display:block;font:11px ui-monospace,monospace;margin-top:5px}
+.ticket .panel-head{margin-bottom:12px}.field{margin:11px 0}.field label{display:flex;justify-content:space-between;color:#8395a8;font-size:9px;letter-spacing:.8px;margin-bottom:6px}.field input,.field select,.setting-select{width:100%;background:#0a131c;border:1px solid #293b4d;color:#e5edf5;border-radius:6px;padding:10px 11px;outline:none;font-size:11px}.field input:focus,.field select:focus,.setting-select:focus{border-color:#799dc8}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.side-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-buttons button{padding:12px;border-radius:6px;border:1px solid var(--line);font:11px ui-monospace,monospace;font-weight:800}.buybtn{background:#123528;border-color:#27694e!important;color:#6fe0ae}.sellbtn{background:#392027;border-color:#78414a!important;color:#ff8d99}.buybtn:hover{background:#194b37}.sellbtn:hover{background:#4a2931}.margin-est{display:flex;justify-content:space-between;color:#8699ac;font-size:9px;padding:8px 0;border-top:1px solid var(--line);margin-top:10px}.margin-est b{color:#d7e3ee;font:10px ui-monospace,monospace}.trade-message{min-height:15px;font-size:10px;color:var(--gold);margin-top:8px;line-height:1.4}
+.below{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:14px;margin-top:14px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#758ba0;font:8px ui-monospace,monospace;letter-spacing:.8px;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:11px 9px;border-bottom:1px solid #1b2937;color:#c3d0dc;font:10px ui-monospace,monospace}tbody tr:hover{background:#142130}.sym-cell{font-weight:800;color:#edf3f9}.muted{color:#8498ab}.empty{text-align:center;padding:28px 12px;color:#71869b;font-size:10px;line-height:1.6}.empty strong{display:block;color:#c4d1dd;font-size:11px;margin-bottom:4px}.market-list{display:grid;gap:3px}.market-row{display:grid;grid-template-columns:1.2fr .85fr .7fr;gap:5px;align-items:center;padding:9px 8px;border-bottom:1px solid #1c2936;border-radius:4px;cursor:pointer}.market-row:hover,.market-row.selected{background:#17283a}.market-row b{font:10px ui-monospace,monospace}.market-row small{display:block;color:#7f93a8;font-size:8px;margin-top:3px}.market-row .price{font:10px ui-monospace,monospace;text-align:right}.market-row .move{text-align:right;font:9px ui-monospace,monospace}.market-head{display:grid;grid-template-columns:1.2fr .85fr .7fr;padding:5px 8px;color:#657c91;font:8px ui-monospace,monospace;letter-spacing:.8px}.market-head span:nth-child(n+2){text-align:right}.status-tag{font-size:8px;color:var(--green);border:1px solid #27563f;background:#12281f;padding:4px 6px;border-radius:4px}
+.pagegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.settings-card{padding:18px}.settings-card h3{font-size:13px;margin:0 0 5px}.settings-card p{font-size:10px;color:var(--muted);line-height:1.6;margin:0 0 15px}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid var(--line);padding:13px 0}.setting-row span{font-size:10px;color:#b4c1cd}.setting-row small{display:block;color:#73879b;font-size:9px;margin-top:4px}.setting-select{width:145px}.danger{border-color:#67313b;background:#2a171d;color:#ff9ba5}.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.risk-tile{background:#0c151e;border:1px solid var(--line);border-radius:7px;padding:13px}.risk-tile span{display:block;color:#8093a6;font-size:9px}.risk-tile b{display:block;font:15px ui-monospace,monospace;margin-top:8px}.footer{padding:23px 2px 6px;display:flex;justify-content:space-between;gap:10px;color:#5e7489;font:8px ui-monospace,monospace;letter-spacing:.7px}.footer strong{color:#b0bdc9}
+.toast{position:fixed;right:20px;bottom:20px;z-index:80;background:#172637;border:1px solid #40566b;color:#e8f1f8;border-radius:8px;padding:12px 15px;box-shadow:var(--shadow);font-size:11px;max-width:320px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.hamburger{display:none}
+@media(max-width:1150px){.app{grid-template-columns:205px minmax(0,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.grid-main{grid-template-columns:minmax(0,1.3fr) minmax(270px,.8fr)}.below{grid-template-columns:1fr}}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-250px;top:0;width:238px;z-index:50;transition:left .22s;box-shadow:var(--shadow)}.sidebar.open{left:0}.hamburger{display:block}.topbar{padding:0 15px}.content{padding:20px 15px}.grid-main{grid-template-columns:1fr}.ticket{max-width:none}.topright{gap:9px}.toptime{display:none}}
+@media(max-width:560px){.content{padding:17px 10px}.topbar{height:58px;padding:0 10px}.page-head{align-items:flex-start}.page-head h1{font-size:21px}.page-head .btn{font-size:9px;padding:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat-value{font-size:17px}.stat-label{font-size:8px}.grid-main,.below{gap:10px}.panel{padding:12px}.chart-wrap{height:230px}.chart-meta{gap:8px}.timeframes{width:100%;margin:0}.quote-strip{gap:5px}.quote-box{padding:7px}.two{gap:7px}.pagegrid{grid-template-columns:1fr}.risk-grid{grid-template-columns:1fr 1fr}.footer{flex-wrap:wrap}.crumb{font-size:10px}.demo-label{font-size:8px;padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">Z</div><div><div class="brandname">ZIP <span>EXCHANGE</span></div><div class="brandtag">FOREX & GOLD · DEMO BROKER</div></div></div>
+  <div class="account-chip"><div class="account-icon">▤</div><div><b>Demo Trading Account</b><small>Account #ZIP-100001 · USD</small></div><span class="chev">⌄</span></div>
+  <div class="navtitle">TRADING</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span> Overview</button>
+    <button data-page="markets"><span class="ico">◈</span> Markets <span class="nav-badge">08</span></button>
+    <button data-page="positions"><span class="ico">⇄</span> Positions</button>
+    <button data-page="history"><span class="ico">◷</span> Trade history</button>
+  </nav>
+  <div class="navtitle">ACCOUNT</div>
+  <nav class="nav">
+    <button data-page="risk"><span class="ico">◇</span> Risk & margin</button>
+    <button data-page="settings"><span class="ico">⚙</span> Settings</button>
+  </nav>
+  <div class="sidebar-foot"><div class="serverline"><i class="dot"></i> DEMO SERVER ONLINE</div>Quotes and execution are simulated locally in this browser. No live broker connection.<br><br>ZIP EXCHANGE © 2026</div>
+</aside>
+<main>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu hamburger" id="menuBtn" aria-label="Open menu">☰</button><div class="crumb">ZIP EXCHANGE <span style="color:#506276"> / </span> <strong id="crumb">Overview</strong></div></div><div class="topright"><span class="toptime" id="clock">--:--:-- UTC</span><span class="demo-label">● DEMO MODE</span><div class="user-avatar">DE</div></div></header>
+<div class="content">
+<section class="page active" id="page-dashboard">
+  <div class="page-head"><div><div class="eyebrow">TRADING WORKSPACE / DEMO ACCOUNT</div><h1>Good trading, Demo Trader.</h1><p>Practice forex and gold trading with virtual capital. No real money involved.</p></div><button class="btn gold" id="newTradeBtn">＋ New trade</button></div>
+  <div class="notice"><span class="notice-icon">ⓘ</span><span><b>SIMULATED MARKET.</b> All quotes, candles, spreads and fills on ZIP EXCHANGE are generated for practice and are not live market prices.</span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Balance</div><div class="stat-value" id="balance">$100,000.00</div><div class="stat-sub">Virtual account funds</div></div>
+    <div class="stat"><div class="stat-label">Equity</div><div class="stat-value" id="equity">$100,000.00</div><div class="stat-sub">Balance + floating P/L</div></div>
+    <div class="stat"><div class="stat-label">Floating P/L</div><div class="stat-value" id="floating">$0.00</div><div class="stat-sub">Open positions</div></div>
+    <div class="stat"><div class="stat-label">Used margin</div><div class="stat-value" id="used">$0.00</div><div class="stat-sub">Collateral in use</div></div>
+    <div class="stat"><div class="stat-label">Free margin</div><div class="stat-value" id="free">$100,000.00</div><div class="stat-sub">Available margin</div></div>
+  </div>
+  <div class="grid-main">
+    <section class="panel"><div class="panel-head"><div><h2>Market chart</h2><p>Live-updating simulation · Candles are illustrative</p></div><span class="status-tag">● SIMULATED FEED</span></div>
+      <div class="chart-meta"><div><div class="symbol-title" id="chartSymbol">XAUUSD <small>Gold / US Dollar</small></div><div class="chart-price" id="chartPrice">2,350.00</div></div><div class="timeframes" id="timeframes"><button class="active" data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1H</button><button data-tf="4h">4H</button></div></div>
+      <div class="chart-wrap"><canvas id="chart"></canvas></div><div class="chart-note"><span>OHLC chart generated by the local simulator</span><span id="chartUpdated">Updating…</span></div>
+      <div class="quote-strip"><div class="quote-box"><span>Bid</span><b id="bid">2,349.85</b></div><div class="quote-box"><span>Ask</span><b id="ask">2,350.15</b></div><div class="quote-box"><span>Spread</span><b id="spread">0.30</b></div></div>
+    </section>
+    <section class="panel ticket" id="ticket"><div class="panel-head"><div><h2>Place demo order</h2><p>Market or pending limit order</p></div><span class="pill">VIRTUAL EXECUTION</span></div>
+      <div class="field"><label>INSTRUMENT <span id="ticketCategory">METAL</span></label><select id="orderSymbol"></select></div>
+      <div class="field"><label>ORDER TYPE</label><select id="orderType"><option value="market">Market execution</option><option value="limit">Pending limit</option></select></div>
+      <div class="field" id="limitWrap" style="display:none"><label>LIMIT PRICE</label><input id="limitPrice" type="number" step="0.00001" placeholder="Enter limit price"></div>
+      <div class="field"><label>VOLUME (LOTS) <span>Min 0.01 · Max 50.00</span></label><input id="lots" type="number" min=".01" max="50" step=".01" value="0.10"></div>
+      <div class="two"><div class="field"><label>STOP LOSS <span>Optional</span></label><input id="sl" type="number" step="0.00001" placeholder="Price"></div><div class="field"><label>TAKE PROFIT <span>Optional</span></label><input id="tp" type="number" step="0.00001" placeholder="Price"></div></div>
+      <div class="margin-est"><span>Estimated margin · <b id="estMargin">$235.00</b></span><span>Leverage <b id="levLabel">1:100</b></span></div>
+      <div class="side-buttons"><button class="buybtn" id="buyBtn">BUY / LONG</button><button class="sellbtn" id="sellBtn">SELL / SHORT</button></div>
+      <div class="trade-message" id="tradeMessage">Your order will be simulated. No broker is connected.</div>
+    </section>
+  </div>
+  <div class="below">
+    <section class="panel"><div class="panel-head"><div><h2>Open positions</h2><p>Monitor and close active demo trades</p></div><button class="btn small" data-go="positions">View all ↗</button></div><div class="tablewrap" id="dashboardPositions"></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Market watch</h2><p>Select an instrument to load its chart</p></div><button class="btn small" data-go="markets">All markets ↗</button></div><div id="watchlist"></div></section>
+  </div>
+</section>
+<section class="page" id="page-markets">
+  <div class="page-head"><div><div class="eyebrow">INSTRUMENTS / SIMULATED FEED</div><h1>Markets</h1><p>Forex majors and gold. Select a symbol to open it in the trading workspace.</p></div><span class="status-tag">● 8 INSTRUMENTS</span></div>
+  <div class="notice"><span class="notice-icon">ⓘ</span><span>Prices in this market watch are simulated. They are not executable real-world quotes.</span></div>
+  <section class="panel"><div class="panel-head"><div><h2>Forex & metals</h2><p>Bid, ask, spread and indicative daily movement</p></div></div><div id="marketsTable" class="tablewrap"></div></section>
+</section>
+<section class="page" id="page-positions">
+  <div class="page-head"><div><div class="eyebrow">ACCOUNT / OPEN TRADES</div><h1>Positions</h1><p>Review exposure, margin and floating profit or loss.</p></div><button class="btn gold" data-go="dashboard">＋ Place order</button></div>
+  <section class="panel"><div class="panel-head"><div><h2>Active positions</h2><p>All open simulated positions</p></div><span class="pill" id="positionCount">0 OPEN</span></div><div class="tablewrap" id="positionsTable"></div></section>
+  <section class="panel" style="margin-top:14px"><div class="panel-head"><div><h2>Pending orders</h2><p>Limit orders waiting for simulated price triggers</p></div></div><div class="tablewrap" id="pendingTable"></div></section>
+</section>
+<section class="page" id="page-history">
+  <div class="page-head"><div><div class="eyebrow">ACCOUNT / EXECUTION LOG</div><h1>Trade history</h1><p>Closed and cancelled demo trades are recorded here.</p></div><button class="btn" id="exportBtn">↓ Export CSV</button></div>
+  <section class="panel"><div class="panel-head"><div><h2>Closed trades</h2><p>Most recent executions first</p></div><span class="pill" id="historyCount">0 TRADES</span></div><div class="tablewrap" id="historyTable"></div></section>
+</section>
+<section class="page" id="page-risk">
+  <div class="page-head"><div><div class="eyebrow">ACCOUNT / RISK CONTROL</div><h1>Risk & margin</h1><p>Understand your simulated exposure and available collateral.</p></div><span class="pill">ACCOUNT LEVERAGE <b id="riskLev">1:100</b></span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Margin level</div><div class="stat-value" id="marginLevel">—</div><div class="stat-sub">Equity / used margin</div></div>
+    <div class="stat"><div class="stat-label">Used margin</div><div class="stat-value" id="riskUsed">$0.00</div><div class="stat-sub">Open trade collateral</div></div>
+    <div class="stat"><div class="stat-label">Free margin</div><div class="stat-value" id="riskFree">$100,000.00</div><div class="stat-sub">Available to open trades</div></div>
+    <div class="stat"><div class="stat-label">Open exposure</div><div class="stat-value" id="exposure">$0.00</div><div class="stat-sub">Approximate USD notional</div></div>
+    <div class="stat"><div class="stat-label">Open trades</div><div class="stat-value" id="riskCount">0</div><div class="stat-sub">Current active positions</div></div>
+  </div>
+  <div class="pagegrid">
+    <section class="panel settings-card"><h3>Margin model</h3><p>Margin is an estimate for the demo simulator. Forex uses a 100,000-unit contract per standard lot. Gold uses 100 troy ounces per lot. No real broker margin rules are represented.</p><div class="risk-grid"><div class="risk-tile"><span>Forex contract</span><b>100,000</b></div><div class="risk-tile"><span>Gold contract</span><b>100 oz</b></div><div class="risk-tile"><span>Margin call</span><b>Not enabled</b></div></div></section>
+    <section class="panel settings-card"><h3>Practice safely</h3><p>Use this simulator to learn how lot size, leverage, stop loss and floating P/L interact. It does not forecast market direction or provide investment advice.</p><div class="setting-row"><div><span>Account leverage</span><small>Changes margin estimates for new positions</small></div><select class="setting-select" id="riskLeverage"><option>1:25</option><option>1:50</option><option selected>1:100</option><option>1:200</option><option>1:500</option></select></div></section>
+  </div>
+</section>
+<section class="page" id="page-settings">
+  <div class="page-head"><div><div class="eyebrow">ACCOUNT / PREFERENCES</div><h1>Settings</h1><p>Manage the local demo account and simulator preferences.</p></div><span class="pill">ZIP-100001</span></div>
+  <div class="pagegrid">
+    <section class="panel settings-card"><h3>Demo account</h3><p>This is a browser-local practice account. Your demo balance and trade records stay in this browser's local storage and are not synced to a server.</p>
+      <div class="setting-row"><div><span>Account number</span><small>Demo account identifier</small></div><b>ZIP-100001</b></div>
+      <div class="setting-row"><div><span>Starting balance</span><small>Virtual funds on reset</small></div><b>$100,000.00</b></div>
+      <div class="setting-row"><div><span>Account currency</span><small>Base currency</small></div><b>USD</b></div>
+      <div class="setting-row"><div><span>Leverage</span><small>Applies to new positions</small></div><select id="settingsLeverage" class="setting-select"><option>1:25</option><option>1:50</option><option selected>1:100</option><option>1:200</option><option>1:500</option></select></div>
+    </section>
+    <section class="panel settings-card"><h3>Data & safety</h3><p>ZIP EXCHANGE is an educational simulation only. There is no deposit, withdrawal, real-money trading, broker login or connection to a liquidity provider.</p>
+      <div class="setting-row"><div><span>Price engine</span><small>Locally generated random-walk quotes</small></div><b class="positive">SIMULATED</b></div>
+      <div class="setting-row"><div><span>Execution engine</span><small>Browser-side demo fills</small></div><b class="positive">DEMO ONLY</b></div>
+      <div class="setting-row"><div><span>Clear demo account</span><small>Close trades and restore virtual funds</small></div><button class="btn danger" id="resetBtn">Reset account</button></div>
+    </section>
+  </div>
+</section>
+<div class="footer"><span><strong>ZIP EXCHANGE</strong> · DEMO FOREX & GOLD BROKER</span><span>ALL PRICES & FILLS SIMULATED · NOT A REAL BROKER</span><span>BUILD 1.0.0</span></div>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+const STORE="zip-exchange-demo-v1";
+const specs={
+ EURUSD:{name:"Euro / US Dollar",group:"FOREX",base:1.08420,spread:.00012,digits:5,pip:.0001,contract:100000,usdQuote:true,vol:.00016},
+ GBPUSD:{name:"British Pound / US Dollar",group:"FOREX",base:1.27130,spread:.00018,digits:5,pip:.0001,contract:100000,usdQuote:true,vol:.00022},
+ USDJPY:{name:"US Dollar / Japanese Yen",group:"FOREX",base:149.360,spread:.018,digits:3,pip:.01,contract:100000,usdQuote:false,vol:.025},
+ USDCHF:{name:"US Dollar / Swiss Franc",group:"FOREX",base:.88320,spread:.00016,digits:5,pip:.0001,contract:100000,usdQuote:true,vol:.00014},
+ AUDUSD:{name:"Australian Dollar / US Dollar",group:"FOREX",base:.65410,spread:.00015,digits:5,pip:.0001,contract:100000,usdQuote:true,vol:.00015},
+ USDCAD:{name:"US Dollar / Canadian Dollar",group:"FOREX",base:1.36120,spread:.00018,digits:5,pip:.0001,contract:100000,usdQuote:false,vol:.00016},
+ NZDUSD:{name:"New Zealand Dollar / US Dollar",group:"FOREX",base:.61150,spread:.00018,digits:5,pip:.0001,contract:100000,usdQuote:true,vol:.00015},
+ XAUUSD:{name:"Gold / US Dollar",group:"METAL",base:2350.00,spread:.30,digits:2,pip:.01,contract:100,usdQuote:true,vol:1.45}
+};
+const markets={};
+Object.keys(specs).forEach(s=>{
+ const q=specs[s];let p=q.base,c=[];
+ for(let i=0;i<84;i++){const o=p;p+=((Math.random()-.49)*q.vol*3);c.push({o,h:Math.max(o,p)+Math.random()*q.vol,l:Math.min(o,p)-Math.random()*q.vol,c:p})}
+ markets[s]={...q,mid:p,candles:c,dayOpen:q.base};
+});
+let state=loadState();
+let currentPage="dashboard",timeframe="1m",toastTimer;
+function loadState(){try{const v=JSON.parse(localStorage.getItem(STORE)||"null");if(v&&typeof v.balance==="number")return {...v,positions:v.positions||[],pending:v.pending||[],history:v.history||[],leverage:v.leverage||100}}catch(e){}return {balance:100000,leverage:100,positions:[],pending:[],history:[],seq:1};}
+function save(){localStorage.setItem(STORE,JSON.stringify(state));}
+function $(id){return document.getElementById(id)}
+function fmt(n,d=2){return Number(n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function money(n){return (n<0?"-":"")+"$"+fmt(Math.abs(n),2)}
+function priceFmt(s,p){return fmt(p,specs[s].digits)}
+function quote(s){const m=markets[s];return {bid:m.mid-m.spread/2,ask:m.mid+m.spread/2,spread:m.spread}}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);}
+function showMessage(msg){$("tradeMessage").textContent=msg;}
+function lev(){return Number(state.leverage)||100}
+function pnlFor(p,exit){const spec=specs[p.symbol],direction=p.side==="buy"?1:-1,delta=(exit-p.entry)*direction;let result=delta*spec.contract*p.lots;if(!spec.usdQuote&&p.symbol==="USDJPY")result/=Math.max(exit,1);return result;}
+function currentPnl(p){const q=quote(p.symbol);return pnlFor(p,q[p.side==="buy"?"bid":"ask"]);}
+function usedMargin(){return state.positions.reduce((a,p)=>a+p.margin,0);}
+function floating(){return state.positions.reduce((a,p)=>a+currentPnl(p),0);}
+function equity(){return state.balance+floating();}
+function freeMargin(){return equity()-usedMargin();}
+function exposure(){return state.positions.reduce((a,p)=>a+(p.symbol==="XAUUSD"?markets[p.symbol].mid*100*p.lots:100000*p.lots),0);}
+function marginFor(s,lots,entry){const spec=specs[s];const notional=s==="XAUUSD"?entry*spec.contract*lots:spec.contract*lots;return notional/lev();}
+function todayPnl(){const d=new Date().toDateString();return state.history.filter(t=>new Date(t.closedAt).toDateString()===d).reduce((a,t)=>a+t.pnl,0)+floating();}
+function buildInstrumentOptions(){const sel=$("orderSymbol");sel.innerHTML=Object.keys(specs).map(s=>'<option value="'+s+'">'+s+' — '+specs[s].name+'</option>').join("");sel.value="XAUUSD";}
+function changeInstrument(s){if(!specs[s])return;$("orderSymbol").value=s;renderChart();renderQuotes();renderWatchlist();renderMarketTable();updateMarginEstimate();}
+function renderChart(){
+ const s=$("orderSymbol").value||"XAUUSD",m=markets[s],canvas=$("chart");if(!canvas)return;
+ $("chartSymbol").innerHTML=s+' <small>'+m.name+'</small>';$("chartPrice").textContent=priceFmt(s,m.mid);
+ const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(260,rect.width),h=Math.max(180,rect.height);canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+ const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const arr=m.candles.slice(-70),pad={l:12,r:62,t:16,b:24},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+ let lo=Math.min(...arr.map(c=>c.l)),hi=Math.max(...arr.map(c=>c.h));const span=hi-lo||m.vol*10;lo-=span*.10;hi+=span*.10;
+ const y=v=>pad.t+(hi-v)/(hi-lo)*ch;
+ ctx.strokeStyle="#1a2938";ctx.lineWidth=1;
+ for(let i=0;i<=5;i++){const yy=pad.t+ch*i/5;ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.fillStyle="#708499";ctx.font="9px ui-monospace";ctx.fillText(priceFmt(s,hi-(hi-lo)*i/5),w-pad.r+7,yy+3);}
+ for(let i=0;i<=6;i++){const xx=pad.l+cw*i/6;ctx.beginPath();ctx.moveTo(xx,pad.t);ctx.lineTo(xx,h-pad.b);ctx.stroke();}
+ const step=cw/arr.length,body=Math.max(3,step*.57);
+ arr.forEach((c,i)=>{const x=pad.l+i*step+step/2,up=c.c>=c.o,col=up?"#42d6a0":"#ff6878";ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y(c.h));ctx.lineTo(x,y(c.l));ctx.stroke();const top=y(Math.max(c.o,c.c)),bottom=y(Math.min(c.o,c.c));ctx.fillRect(x-body/2,top,body,Math.max(1.5,bottom-top));});
+ const q=quote(s),yy=y(m.mid);ctx.setLineDash([4,4]);ctx.strokeStyle="#d5b36c";ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#d5b36c";ctx.fillRect(w-pad.r+2,yy-8,pad.r-4,16);ctx.fillStyle="#15130d";ctx.font="bold 9px ui-monospace";ctx.fillText(priceFmt(s,m.mid),w-pad.r+5,yy+3);
+ ctx.fillStyle="#71869a";ctx.font="9px ui-monospace";["-70","-60","-50","-40","-30","-20","-10","NOW"].forEach((t,i)=>ctx.fillText(t,pad.l+i*cw/7-7,h-7));
+ $("chartUpdated").textContent="Last tick "+new Date().toLocaleTimeString();
+}
+function renderQuotes(){const s=$("orderSymbol").value||"XAUUSD",q=quote(s);$("bid").textContent=priceFmt(s,q.bid);$("ask").textContent=priceFmt(s,q.ask);$("spread").textContent=priceFmt(s,q.spread);$("chartPrice").textContent=priceFmt(s,markets[s].mid);}
+function renderWatchlist(){
+ const target=$("watchlist");if(!target)return;const selected=$("orderSymbol").value||"XAUUSD";
+ target.innerHTML=Object.keys(specs).map(s=>{const m=markets[s],q=quote(s),chg=(m.mid-m.dayOpen)/m.dayOpen*100;return '<div class="market-row '+(s===selected?'selected':'')+'" data-symbol="'+s+'"><div><b>'+s+'</b><small>'+m.group+' · '+m.name.split(" / ")[0]+'</small></div><div class="price">'+priceFmt(s,q.bid)+'</div><div class="move '+(chg>=0?'positive':'negative')+'">'+(chg>=0?"+":"")+chg.toFixed(2)+'%</div></div>'}).join("");
+}
+function marketRows(){return Object.keys(specs).map(s=>{const m=markets[s],q=quote(s),chg=(m.mid-m.dayOpen)/m.dayOpen*100;return '<tr data-symbol="'+s+'"><td><span class="sym-cell">'+s+'</span><div class="muted" style="font:9px system-ui;margin-top:3px">'+m.name+'</div></td><td>'+priceFmt(s,q.bid)+'</td><td>'+priceFmt(s,q.ask)+'</td><td>'+priceFmt(s,q.spread)+'</td><td class="'+(chg>=0?'positive':'negative')+'">'+(chg>=0?"+":"")+chg.toFixed(2)+'%</td><td><button class="btn small" data-trade="'+s+'">Trade</button></td></tr>'}).join("");}
+function renderMarketTable(){const box=$("marketsTable");if(box)box.innerHTML='<table><thead><tr><th>INSTRUMENT</th><th>BID</th><th>ASK</th><th>SPREAD</th><th>DAY CHANGE</th><th>ACTION</th></tr></thead><tbody>'+marketRows()+'</tbody></table>';}
+function positionRows(compact){
+ if(!state.positions.length)return '<div class="empty"><strong>No open positions</strong>Place a simulated trade to see it here.</div>';
+ const rows=state.positions.map(p=>{const q=quote(p.symbol),mark=q[p.side==="buy"?"bid":"ask"],pl=currentPnl(p);return '<tr><td><span class="sym-cell">'+p.symbol+'</span></td><td class="'+(p.side==="buy"?"positive":"negative")+'">'+p.side.toUpperCase()+'</td><td>'+fmt(p.lots,2)+'</td><td>'+priceFmt(p.symbol,p.entry)+'</td><td>'+priceFmt(p.symbol,mark)+'</td><td class="'+(pl>=0?"positive":"negative")+'">'+money(pl)+'</td><td>'+money(p.margin)+'</td><td><button class="btn red small" data-close="'+p.id+'">Close</button></td></tr>'});
+ return '<table><thead><tr><th>SYMBOL</th><th>SIDE</th><th>LOTS</th><th>ENTRY</th><th>MARK</th><th>FLOATING P/L</th><th>MARGIN</th><th>ACTION</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>';
+}
+function renderPending(){if(!state.pending.length)return '<div class="empty"><strong>No pending orders</strong>Limit orders will wait here until the simulated price reaches your requested level.</div>';return '<table><thead><tr><th>SYMBOL</th><th>TYPE</th><th>LOTS</th><th>LIMIT</th><th>CREATED</th><th>ACTION</th></tr></thead><tbody>'+state.pending.map(p=>'<tr><td class="sym-cell">'+p.symbol+'</td><td>'+p.side.toUpperCase()+' LIMIT</td><td>'+fmt(p.lots,2)+'</td><td>'+priceFmt(p.symbol,p.price)+'</td><td>'+new Date(p.createdAt).toLocaleTimeString()+'</td><td><button class="btn small danger" data-cancel="'+p.id+'">Cancel</button></td></tr>').join("")+'</tbody></table>';}
+function renderHistory(){const box=$("historyTable");if(!box)return;$("historyCount").textContent=state.history.length+" TRADES";if(!state.history.length){box.innerHTML='<div class="empty"><strong>No closed trades yet</strong>Your completed demo trades will appear here.</div>';return;}box.innerHTML='<table><thead><tr><th>SYMBOL</th><th>SIDE</th><th>LOTS</th><th>OPEN PRICE</th><th>CLOSE PRICE</th><th>NET P/L</th><th>CLOSED</th></tr></thead><tbody>'+state.history.slice().reverse().map(t=>'<tr><td class="sym-cell">'+t.symbol+'</td><td class="'+(t.side==="buy"?"positive":"negative")+'">'+t.side.toUpperCase()+'</td><td>'+fmt(t.lots,2)+'</td><td>'+priceFmt(t.symbol,t.entry)+'</td><td>'+priceFmt(t.symbol,t.exit)+'</td><td class="'+(t.pnl>=0?"positive":"negative")+'">'+money(t.pnl)+'</td><td>'+new Date(t.closedAt).toLocaleString()+'</td></tr>').join("")+'</tbody></table>';}
+function renderAll(){
+ const fl=floating(),eq=equity(),used=usedMargin(),free=freeMargin();
+ $("balance").textContent=money(state.balance);$("equity").textContent=money(eq);$("floating").textContent=money(fl);$("used").textContent=money(used);$("free").textContent=money(free);
+ $("floating").className="stat-value "+(fl>=0?"positive":"negative");$("equity").className="stat-value "+(eq>=state.balance?"":"negative");
+ $("dashboardPositions").innerHTML=positionRows(true);$("positionsTable").innerHTML=positionRows(false);$("positionCount").textContent=state.positions.length+" OPEN";$("pendingTable").innerHTML=renderPending();
+ $("riskLev").textContent="1:"+lev();$("riskUsed").textContent=money(used);$("riskFree").textContent=money(free);$("marginLevel").textContent=used>0?fmt(eq/used*100,1)+"%":"—";$("exposure").textContent=money(exposure());$("riskCount").textContent=state.positions.length;
+ $("riskLeverage").value="1:"+lev();$("settingsLeverage").value="1:"+lev();$("levLabel").textContent="1:"+lev();
+ renderHistory();renderWatchlist();renderMarketTable();renderQuotes();updateMarginEstimate();
+}
+function updateMarginEstimate(){const s=$("orderSymbol").value||"XAUUSD",l=Number($("lots").value)||0.1;$("estMargin").textContent=money(marginFor(s,Math.max(0,l),markets[s].mid));$("levLabel").textContent="1:"+lev();$("ticketCategory").textContent=specs[s].group;}
+function openPosition(s,side,lots,sl,tp,entry){
+ const margin=marginFor(s,lots,entry),available=freeMargin();if(margin>available){showMessage("Insufficient free margin. Reduce lot size or change leverage in Settings.");return false;}
+ const id="ZIP-"+String(state.seq++).padStart(6,"0");state.positions.push({id,symbol:s,side,lots,entry,sl,tp,margin,openedAt:Date.now(),leverage:lev()});save();showMessage("Demo position opened: "+side.toUpperCase()+" "+fmt(lots,2)+" lot "+s+".");toast("Simulated "+side.toUpperCase()+" position opened");renderAll();return true;
+}
+function submitOrder(side){
+ const s=$("orderSymbol").value,lots=Number($("lots").value),sl=Number($("sl").value)||null,tp=Number($("tp").value)||null,type=$("orderType").value,q=quote(s);
+ if(!Number.isFinite(lots)||lots<.01||lots>50){showMessage("Lot size must be between 0.01 and 50.00.");return;}
+ const entry=side==="buy"?q.ask:q.bid;
+ if(sl&&((side==="buy"&&sl>=entry)||(side==="sell"&&sl<=entry))){showMessage("Stop loss must be below entry for BUY and above entry for SELL.");return;}
+ if(tp&&((side==="buy"&&tp<=entry)||(side==="sell"&&tp>=entry))){showMessage("Take profit must be above entry for BUY and below entry for SELL.");return;}
+ if(type==="limit"){
+  const limit=Number($("limitPrice").value);if(!Number.isFinite(limit)||limit<=0){showMessage("Enter a valid limit price.");return;}
+  if(side==="buy"&&limit>=q.ask||side==="sell"&&limit<=q.bid){showMessage("A BUY limit must be below ask; a SELL limit must be above bid.");return;}
+  const est=marginFor(s,lots,limit);if(est>freeMargin()){showMessage("Insufficient free margin for this pending order.");return;}
+  const id="ZIP-P"+String(state.seq++).padStart(5,"0");state.pending.push({id,symbol:s,side,lots,price:limit,sl,tp,createdAt:Date.now()});save();showMessage("Pending "+side.toUpperCase()+" limit order placed.");toast("Pending limit order created");renderAll();return;
+ }
+ openPosition(s,side,lots,sl,tp,entry);
+}
+function closePosition(id,reason){
+ const p=state.positions.find(x=>x.id===id);if(!p)return;const q=quote(p.symbol),exit=q[p.side==="buy"?"bid":"ask"],pl=pnlFor(p,exit);
+ state.balance+=pl;state.positions=state.positions.filter(x=>x.id!==id);state.history.push({...p,exit,pnl:pl,closedAt:Date.now(),reason:reason||"Manual close"});save();renderAll();toast("Position closed · "+money(pl));
+}
+function processPending(){
+ for(const p of state.pending.slice()){
+  const q=quote(p.symbol),trigger=p.side==="buy"?q.ask<=p.price:q.bid>=p.price;
+  if(trigger){state.pending=state.pending.filter(x=>x.id!==p.id);const filled=p.side==="buy"?q.ask:q.bid;openPosition(p.symbol,p.side,p.lots,p.sl,p.tp,filled);toast("Pending order filled: "+p.symbol);}
+ }
+}
+function processStops(){
+ for(const p of state.positions.slice()){
+  const q=quote(p.symbol),mark=p.side==="buy"?q.bid:q.ask;
+  if(p.side==="buy"&&p.sl&&mark<=p.sl)closePosition(p.id,"Stop loss");
+  else if(p.side==="buy"&&p.tp&&mark>=p.tp)closePosition(p.id,"Take profit");
+  else if(p.side==="sell"&&p.sl&&mark>=p.sl)closePosition(p.id,"Stop loss");
+  else if(p.side==="sell"&&p.tp&&mark<=p.tp)closePosition(p.id,"Take profit");
+ }
+}
+function tick(){
+ Object.keys(markets).forEach(s=>{const m=markets[s],old=m.mid;m.mid=Math.max(m.base*.5,m.mid+(Math.random()-.5)*m.vol*2);let c=m.candles[m.candles.length-1];c.h=Math.max(c.h,m.mid);c.l=Math.min(c.l,m.mid);c.c=m.mid;if(Date.now()-m.candleStart>60000||!m.candleStart){m.candles.push({o:old,h:Math.max(old,m.mid),l:Math.min(old,m.mid),c:m.mid});m.candleStart=Date.now();if(m.candles.length>160)m.candles.shift();}});
+ processPending();processStops();renderAll();if(currentPage==="dashboard")renderChart();
+}
+function go(page){if(!$( "page-"+page))return;currentPage=page;document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+page).classList.add("active");document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=page.charAt(0).toUpperCase()+page.slice(1);$("sidebar").classList.remove("open");if(page==="dashboard")renderChart();renderAll();}
+function csvExport(){const rows=[["symbol","side","lots","entry","exit","pnl_usd","opened_at","closed_at","reason"],...state.history.map(t=>[t.symbol,t.side,t.lots,t.entry,t.exit,t.pnl,new Date(t.openedAt).toISOString(),new Date(t.closedAt).toISOString(),t.reason])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="zip-exchange-demo-history.csv";a.click();URL.revokeObjectURL(a.href);}
+function reset(){if(!confirm("Reset ZIP EXCHANGE demo account to $100,000? This clears open positions, pending orders and trade history in this browser."))return;state={balance:100000,leverage:100,positions:[],pending:[],history:[],seq:1};save();renderAll();toast("Demo account reset to $100,000");}
+function init(){
+ buildInstrumentOptions();renderAll();renderChart();
+ $("orderSymbol").addEventListener("change",()=>changeInstrument($("orderSymbol").value));
+ $("lots").addEventListener("input",updateMarginEstimate);
+ $("orderType").addEventListener("change",()=>{$("limitWrap").style.display=$("orderType").value==="limit"?"block":"none";});
+ $("buyBtn").addEventListener("click",()=>submitOrder("buy"));$("sellBtn").addEventListener("click",()=>submitOrder("sell"));
+ $("newTradeBtn").addEventListener("click",()=>{ $("ticket").scrollIntoView({behavior:"smooth"});$("lots").focus();});
+ document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+ $("watchlist").addEventListener("click",e=>{const row=e.target.closest("[data-symbol]");if(row){changeInstrument(row.dataset.symbol);go("dashboard");}});
+ $("marketsTable").addEventListener("click",e=>{const trade=e.target.closest("[data-trade]"),row=e.target.closest("tr[data-symbol]");const s=trade?trade.dataset.trade:row?.dataset.symbol;if(s){changeInstrument(s);go("dashboard");}});
+ document.body.addEventListener("click",e=>{const close=e.target.closest("[data-close]"),cancel=e.target.closest("[data-cancel]");if(close)closePosition(close.dataset.close);if(cancel){state.pending=state.pending.filter(p=>p.id!==cancel.dataset.cancel);save();renderAll();toast("Pending order cancelled");}});
+ $("settingsLeverage").addEventListener("change",e=>{state.leverage=Number(e.target.value.split(":")[1]);save();renderAll();toast("Leverage updated to 1:"+lev());});
+ $("riskLeverage").addEventListener("change",e=>{$("settingsLeverage").value=e.target.value;$("settingsLeverage").dispatchEvent(new Event("change"));});
+ $("resetBtn").addEventListener("click",reset);$("exportBtn").addEventListener("click",csvExport);
+ $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+ $("timeframes").addEventListener("click",e=>{const b=e.target.closest("[data-tf]");if(!b)return;timeframe=b.dataset.tf;document.querySelectorAll("[data-tf]").forEach(x=>x.classList.toggle("active",x===b));renderChart();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sidebar").classList.remove("open");});
+ window.addEventListener("resize",()=>{if(currentPage==="dashboard")renderChart();});
+ setInterval(tick,1100);setInterval(()=>$("clock").textContent=new Date().toLocaleTimeString()+" LOCAL",1000);
+ $("clock").textContent=new Date().toLocaleTimeString()+" LOCAL";
+}
+init();
+})();
+</script>
+</body>
+</html>
