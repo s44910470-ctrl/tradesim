@@ -158,7 +158,7 @@ function quote(s){const m=markets[s];return {bid:m.mid-m.spread/2,ask:m.mid+m.sp
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);}
 function showMessage(msg){$("tradeMessage").textContent=msg;}
 function lev(){return Number(state.leverage)||100}
-function pnlFor(p,exit){const spec=specs[p.symbol],direction=p.side==="buy"?1:-1,delta=(exit-p.entry)*direction;let result=delta*spec.contract*p.lots;if(!spec.usdQuote&&p.symbol==="USDJPY")result/=Math.max(exit,1);return result;}
+function pnlFor(p,exit){const spec=specs[p.symbol],direction=p.side==="buy"?1:-1,delta=(exit-p.entry)*direction;let result=delta*spec.contract*p.lots;if(!spec.usdQuote)result/=Math.max(exit,1);return result;}
 function currentPnl(p){const q=quote(p.symbol);return pnlFor(p,q[p.side==="buy"?"bid":"ask"]);}
 function usedMargin(){return state.positions.reduce((a,p)=>a+p.margin,0);}
 function floating(){return state.positions.reduce((a,p)=>a+currentPnl(p),0);}
@@ -217,16 +217,20 @@ function openPosition(s,side,lots,sl,tp,entry){
 function submitOrder(side){
  const s=$("orderSymbol").value,lots=Number($("lots").value),sl=Number($("sl").value)||null,tp=Number($("tp").value)||null,type=$("orderType").value,q=quote(s);
  if(!Number.isFinite(lots)||lots<.01||lots>50){showMessage("Lot size must be between 0.01 and 50.00.");return;}
- const entry=side==="buy"?q.ask:q.bid;
- if(sl&&((side==="buy"&&sl>=entry)||(side==="sell"&&sl<=entry))){showMessage("Stop loss must be below entry for BUY and above entry for SELL.");return;}
- if(tp&&((side==="buy"&&tp<=entry)||(side==="sell"&&tp>=entry))){showMessage("Take profit must be above entry for BUY and below entry for SELL.");return;}
+ const marketEntry=side==="buy"?q.ask:q.bid;
+ let intendedEntry=marketEntry,limit=null;
  if(type==="limit"){
-  const limit=Number($("limitPrice").value);if(!Number.isFinite(limit)||limit<=0){showMessage("Enter a valid limit price.");return;}
+  limit=Number($("limitPrice").value);if(!Number.isFinite(limit)||limit<=0){showMessage("Enter a valid limit price.");return;}
   if(side==="buy"&&limit>=q.ask||side==="sell"&&limit<=q.bid){showMessage("A BUY limit must be below ask; a SELL limit must be above bid.");return;}
+  intendedEntry=limit;
+ }
+ if(sl&&((side==="buy"&&sl>=intendedEntry)||(side==="sell"&&sl<=intendedEntry))){showMessage("Stop loss must be below entry for BUY and above entry for SELL.");return;}
+ if(tp&&((side==="buy"&&tp<=intendedEntry)||(side==="sell"&&tp>=intendedEntry))){showMessage("Take profit must be above entry for BUY and below entry for SELL.");return;}
+ if(type==="limit"){
   const est=marginFor(s,lots,limit);if(est>freeMargin()){showMessage("Insufficient free margin for this pending order.");return;}
   const id="ZIP-P"+String(state.seq++).padStart(5,"0");state.pending.push({id,symbol:s,side,lots,price:limit,sl,tp,createdAt:Date.now()});save();showMessage("Pending "+side.toUpperCase()+" limit order placed.");toast("Pending limit order created");renderAll();return;
  }
- openPosition(s,side,lots,sl,tp,entry);
+ openPosition(s,side,lots,sl,tp,marketEntry);
 }
 function closePosition(id,reason){
  const p=state.positions.find(x=>x.id===id);if(!p)return;const q=quote(p.symbol),exit=q[p.side==="buy"?"bid":"ask"],pl=pnlFor(p,exit);
@@ -248,11 +252,11 @@ function processStops(){
  }
 }
 function tick(){
- Object.keys(markets).forEach(s=>{const m=markets[s],old=m.mid;m.mid=Math.max(m.base*.5,m.mid+(Math.random()-.5)*m.vol*2);let c=m.candles[m.candles.length-1];c.h=Math.max(c.h,m.mid);c.l=Math.min(c.l,m.mid);c.c=m.mid;if(Date.now()-m.candleStart>60000||!m.candleStart){m.candles.push({o:old,h:Math.max(old,m.mid),l:Math.min(old,m.mid),c:m.mid});m.candleStart=Date.now();if(m.candles.length>160)m.candles.shift();}});
+ Object.keys(markets).forEach(s=>{const m=markets[s],old=m.mid;m.mid=Math.max(m.base*.5,m.mid+(Math.random()-.5)*m.vol*2);let c=m.candles[m.candles.length-1];c.h=Math.max(c.h,m.mid);c.l=Math.min(c.l,m.mid);c.c=m.mid;if(Date.now()-(m.candleStart||0)>({"1m":60000,"5m":300000,"15m":900000,"1h":3600000,"4h":14400000}[timeframe]||60000)){m.candles.push({o:old,h:Math.max(old,m.mid),l:Math.min(old,m.mid),c:m.mid});m.candleStart=Date.now();if(m.candles.length>160)m.candles.shift();}});
  processPending();processStops();renderAll();if(currentPage==="dashboard")renderChart();
 }
 function go(page){if(!$( "page-"+page))return;currentPage=page;document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+page).classList.add("active");document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=page.charAt(0).toUpperCase()+page.slice(1);$("sidebar").classList.remove("open");if(page==="dashboard")renderChart();renderAll();}
-function csvExport(){const rows=[["symbol","side","lots","entry","exit","pnl_usd","opened_at","closed_at","reason"],...state.history.map(t=>[t.symbol,t.side,t.lots,t.entry,t.exit,t.pnl,new Date(t.openedAt).toISOString(),new Date(t.closedAt).toISOString(),t.reason])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="zip-exchange-demo-history.csv";a.click();URL.revokeObjectURL(a.href);}
+function csvExport(){const rows=[["symbol","side","lots","entry","exit","pnl_usd","opened_at","closed_at","reason"],...state.history.map(t=>[t.symbol,t.side,t.lots,t.entry,t.exit,t.pnl,new Date(t.openedAt).toISOString(),new Date(t.closedAt).toISOString(),t.reason])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="zip-exchange-demo-history.csv";a.click();URL.revokeObjectURL(a.href);}
 function reset(){if(!confirm("Reset ZIP EXCHANGE demo account to $100,000? This clears open positions, pending orders and trade history in this browser."))return;state={balance:100000,leverage:100,positions:[],pending:[],history:[],seq:1};save();renderAll();toast("Demo account reset to $100,000");}
 function init(){
  buildInstrumentOptions();renderAll();renderChart();
